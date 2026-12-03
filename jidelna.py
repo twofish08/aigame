@@ -46,12 +46,12 @@ try:
         FONT_STREDNI = pygame.font.Font(None, 22)
         FONT_MALY = pygame.font.Font(None, 18)
 
-    # Normální školní jídla
     JIDLA = {
         "RIZEK": {
             "nazev": "Řízek s bramborem",
             "tisk": "Řízek",
             "zkratka": "ŘÍZ",
+            "klavesa_popis": "[1 / +]",
             "cas": 2.4,
             "zaklad_cena": 55,
             "suroviny": 1,
@@ -61,6 +61,7 @@ try:
             "nazev": "Rajská s těstovinami",
             "tisk": "Rajská",
             "zkratka": "RAJ",
+            "klavesa_popis": "[2 / ě]",
             "cas": 2.0,
             "zaklad_cena": 45,
             "suroviny": 1,
@@ -70,6 +71,7 @@ try:
             "nazev": "Knedlíky s vajíčkem",
             "tisk": "Knedlíky",
             "zkratka": "KNE",
+            "klavesa_popis": "[3 / š]",
             "cas": 3.2,
             "zaklad_cena": 65,
             "suroviny": 2,
@@ -87,14 +89,15 @@ try:
 
         def update(self, keys, dt):
             dx, dy = 0.0, 0.0
-            if keys[pygame.K_w] or keys[pygame.K_UP]:
+            # Pouze WASD (šipky jsou vypnuté)
+            if keys[pygame.K_w]:
                 dy -= 1.0
-            if keys[pygame.K_s] or keys[pygame.K_DOWN]:
-                dy += 1
-            if keys[pygame.K_a] or keys[pygame.K_LEFT]:
+            if keys[pygame.K_s]:
+                dy += 1.0
+            if keys[pygame.K_a]:
                 dx -= 1.0
-            if keys[pygame.K_d] or keys[pygame.K_RIGHT]:
-                dx += 1
+            if keys[pygame.K_d]:
+                dx += 1.0
 
             if controller:
                 try:
@@ -290,7 +293,7 @@ try:
             self.vybrane_menu_idx = 0
             self.spawn_timer = 0.0
             self.spawn_interval = 4.2
-            self.zprava = "Vař řízek, rajskou nebo knedlíky, doruč jídlo a hlídej sklad i denní režii!"
+            self.zprava = "WASD = pohyb | 1/+, 2/ě, 3/š = vaření | Z/X nebo D-Pad + Mezerník = menu bez myši"
             self.zprava_timer = 7.5
             self.shrnuti_dne = None
             self.shrnuti_timer = 0.0
@@ -317,7 +320,7 @@ try:
         def var_jidlo(self, typ_jidla):
             potreba_sur = JIDLA[typ_jidla]["suroviny"]
             if self.suroviny < potreba_sur:
-                self.nastav_zpravu("Docházejí suroviny! Kup balení surovin.")
+                self.nastav_zpravu("Docházejí suroviny! Stiskni [4] pro dokoupení.")
                 return
 
             for sporak in self.sporaky:
@@ -551,7 +554,7 @@ try:
                 t2 = FONT_MALY.render(f"Suroviny: {info['suroviny']} ks", True, CERNA)
                 t3 = FONT_MALY.render(f"Cena: {cena_akt} Kč", True, CERNA)
                 t4 = FONT_MALY.render(f"Čas: {info['cas']}s", True, CERNA)
-                t5 = FONT_MALY.render("[Klik / A]", True, (35, 38, 42))
+                t5 = FONT_MALY.render(info["klavesa_popis"], True, (25, 28, 34))
 
                 surface.blit(t1, (rect.x + 10, rect.y + 10))
                 surface.blit(t2, (rect.x + 10, rect.y + 42))
@@ -567,17 +570,17 @@ try:
             self.btn_rychlost = pygame.Rect(545, 598, 235, 76)
 
             if self.uroven_kvality < 3:
-                popis_4 = f"Kvalita Lvl.{self.uroven_kvality+1} ({self.cena_upgrade_kvalita} Kč)"
+                popis_4 = f"[7] Kvalita Lvl.{self.uroven_kvality+1} ({self.cena_upgrade_kvalita} Kč)"
             elif self.pocet_pomocniku < 2:
-                popis_4 = f"+ Pomocník ({self.cena_pomocnik} Kč)"
+                popis_4 = f"[7] + Pomocník ({self.cena_pomocnik} Kč)"
             else:
-                popis_4 = "Tým & Kvalita MAX"
+                popis_4 = "[7] Tým & Kvalita MAX"
             self.btn_kvalita_pomoc = pygame.Rect(790, 598, 232, 76)
 
             tovarni_tlacitka = [
-                (3, self.btn_suroviny, ORANZOVA, (245, 145, 55), f"+10 Surovin ({self.cena_baleni_surovin} Kč)"),
-                (4, self.btn_sporak, MODRA, MODRA_SVIT, f"+ Nový sporák ({self.cena_novy_sporak} Kč)"),
-                (5, self.btn_rychlost, ZELENA, ZELENA_SVIT, f"Rychlost ({self.cena_upgrade_rychlost} Kč)"),
+                (3, self.btn_suroviny, ORANZOVA, (245, 145, 55), f"[4] +10 Surovin ({self.cena_baleni_surovin} Kč)"),
+                (4, self.btn_sporak, MODRA, MODRA_SVIT, f"[5] + Nový sporák ({self.cena_novy_sporak} Kč)"),
+                (5, self.btn_rychlost, ZELENA, ZELENA_SVIT, f"[6] Rychlost ({self.cena_upgrade_rychlost} Kč)"),
                 (6, self.btn_kvalita_pomoc, FIALOVA, FIALOVA_SVIT, popis_4),
             ]
 
@@ -590,7 +593,7 @@ try:
                 surface.blit(txt_b, (rect_b.x + 12, rect_b.centery - 8))
 
             txt_help = FONT_MALY.render(
-                "Levá páčka / WASD: Pohyb | D-Pad: Výběr v menu | A / Mezerník: Akce | B / E: Koš | R: Restart při konci",
+                "WASD / Páčka: Pohyb | 1/+: Řízek | 2/ě: Rajská | 3/š: Knedlíky | 4-7: Obchod | Z/X / D-Pad + Mezerník: Výběr | E/B: Koš",
                 True,
                 (205, 212, 224),
             )
@@ -643,6 +646,7 @@ try:
             if dpad_cooldown > 0:
                 dpad_cooldown -= dt
 
+            # Pouze D-Pad pro výběr v menu na ovladači
             if controller:
                 try:
                     hats = controller.get_hat(0) if controller.get_numhats() > 0 else (0, 0)
@@ -666,12 +670,42 @@ try:
                     if event.key == pygame.K_r and hra.reputace <= 0:
                         hra = Hra()
                         hra.spawn_student()
-                    if event.key == pygame.K_LEFT:
-                        hra.vybrane_menu_idx = (hra.vybrane_menu_idx - 1) % pocet_voleb
-                    if event.key == pygame.K_RIGHT:
-                        hra.vybrane_menu_idx = (hra.vybrane_menu_idx + 1) % pocet_voleb
-                    if event.key in (pygame.K_RETURN, pygame.K_SPACE) and hra.reputace > 0:
-                        hra.provest_akci_vyberu()
+
+                    if hra.reputace > 0:
+                        znak = (event.unicode or "").lower()
+
+                        # Přímé klávesy jídel (1/+, 2/ě, 3/š)
+                        if event.key in (pygame.K_1, pygame.K_KP1, pygame.K_PLUS, pygame.K_KP_PLUS) or znak == "+":
+                            hra.vybrane_menu_idx = 0
+                            hra.var_jidlo("RIZEK")
+                        elif event.key in (pygame.K_2, pygame.K_KP2) or znak == "ě":
+                            hra.vybrane_menu_idx = 1
+                            hra.var_jidlo("RAJSKA")
+                        elif event.key in (pygame.K_3, pygame.K_KP3) or znak == "š":
+                            hra.vybrane_menu_idx = 2
+                            hra.var_jidlo("KNEDLIKY")
+
+                        # Přímé klávesy pro tycoon tlačítka (4, 5, 6, 7)
+                        elif event.key in (pygame.K_4, pygame.K_KP4):
+                            hra.vybrane_menu_idx = 3
+                            hra.koupit_suroviny()
+                        elif event.key in (pygame.K_5, pygame.K_KP5):
+                            hra.vybrane_menu_idx = 4
+                            hra.koupit_sporak()
+                        elif event.key in (pygame.K_6, pygame.K_KP6):
+                            hra.vybrane_menu_idx = 5
+                            hra.vylepsit_rychlost()
+                        elif event.key in (pygame.K_7, pygame.K_KP7):
+                            hra.vybrane_menu_idx = 6
+                            hra.vylepsit_kvalitu_nebo_pomocnika()
+
+                        # Navigace v menu bez myši (Z / X / Tab)
+                        elif event.key == pygame.K_z:
+                            hra.vybrane_menu_idx = (hra.vybrane_menu_idx - 1) % pocet_voleb
+                        elif event.key in (pygame.K_x, pygame.K_TAB):
+                            hra.vybrane_menu_idx = (hra.vybrane_menu_idx + 1) % pocet_voleb
+                        elif event.key in (pygame.K_RETURN, pygame.K_SPACE):
+                            hra.provest_akci_vyberu()
 
                 if event.type == pygame.JOYBUTTONDOWN:
                     if hra.reputace <= 0:
