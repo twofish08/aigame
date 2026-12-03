@@ -1,0 +1,26 @@
+1. Úvodní nabídka jídel neodpovídala běžnému školnímu jídlu
+Co jsem chtěl: Normální jídlo do školní jídelny místo původních pokrmů.
+
+Co AI udělala špatně: V předchozích verzích nasadila pokrmy (UHO s kolínky, Svíčková na smetaně, Buchtičky se šodó), které neodpovídaly tomu, co jsem chtěl.
+
+Jak jsem to poznal: V nabídce hry se zobrazovala jiná jídla než běžná školní jídla.
+
+Jak jsem to opravil: AI změnila jídelníček na Řízek s bramborem, Rajská s těstovinami a Knedlíky s vajíčkem.
+
+2. Šipky zůstaly aktivní a chyběly zkratky na klávesnici bez myši
+Co jsem chtěl: Vypnout šipky, přidat zkratky na klávesnici (1, 2, 3 a pro českou klávesnici +, ě, š) a umožnit ovládání bez myši.
+
+Co AI udělala špatně: V dřívějších verzích byly povolené šipky a ovládání se silně opíralo o myš nebo dřívější zkratky.
+
+Jak jsem to poznal: V zadání jsem musel výslovně požadovat vypnutí šipek, české zkratky a plné ovládání bez myši.
+
+Jak jsem to opravil: AI odebrala šipky z pohybu i z menu, doplnila klávesové zkratky včetně +, ě, š a přidala plné ovládání klávesnicí a ovladačem bez nutnosti používat myš.
+
+  3. Pád hry při stisku WASD a překlep pygame.K_RKEY
+Co jsem chtěl: Funkční pohyb přes WASD a hru, která nespadne.
+
+Co AI udělala špatně: V kódu byl překlep pygame.K_RKEY místo pygame.K_r.
+
+Jak jsem to poznal: Když jsem dal WASD, hra spadla.
+
+Jak jsem to opravil: AI překlep v kódu opravila na pygame.K_r.
